@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Karir & Rekrutmen</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen py-6 sm:py-10 px-4">
+
+  <div class="max-w-2xl mx-auto">
+    <!-- Header -->
+    <div class="bg-slate-900 text-white rounded-t-2xl p-6 sm:p-8 shadow-sm">
+      <span class="inline-block px-3 py-1 text-xs font-semibold tracking-wider uppercase bg-emerald-500/20 text-emerald-300 rounded-full mb-3">
+        Karir & Rekrutmen
+      </span>
+      <h1 class="text-2xl sm:text-3xl font-bold">Formulir Lamaran Kerja</h1>
+      <p class="text-slate-300 text-sm mt-2">Lengkapi data diri dan unggah CV terbaru Anda (format PDF/JPG/PNG, maksimal 5 MB).</p>
+    </div>
+
+    <!-- Form Container -->
+    <div id="formContainer" class="bg-white rounded-b-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+      <form id="applyForm" class="space-y-5">
+
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">Posisi yang Dilamar <span class="text-red-500">*</span></label>
+          <select id="jobSelect" required class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-slate-900">
+            <option value="">Memuat daftar lowongan...</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">Nama Lengkap <span class="text-red-500">*</span></label>
+            <input type="text" id="nama" required placeholder="Contoh: Budi Santoso"
+              class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-slate-900">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">Nomor WhatsApp Aktif <span class="text-red-500">*</span></label>
+            <input type="tel" id="noWa" required placeholder="081234567890"
+              class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-slate-900">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">Alamat Email <span class="text-red-500">*</span></label>
+            <input type="email" id="email" required placeholder="nama@email.com"
+              class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-slate-900">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">Pendidikan Terakhir <span class="text-red-500">*</span></label>
+            <select id="pendidikan" required class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-slate-900">
+              <option value="SMA / SMK">SMA / SMK</option>
+              <option value="D3">Diploma (D3)</option>
+              <option value="S1">Sarjana (S1)</option>
+              <option value="S2">Magister (S2)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">Pengalaman Kerja <span class="text-red-500">*</span></label>
+            <select id="pengalaman" required class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-slate-900">
+              <option value="Fresh Graduate">Fresh Graduate (Belum ada pengalaman)</option>
+              <option value="Kurang dari 1 Tahun">Kurang dari 1 Tahun</option>
+              <option value="1 - 2 Tahun">1 - 2 Tahun</option>
+              <option value="3 - 5 Tahun">3 - 5 Tahun</option>
+              <option value="Lebih dari 5 Tahun">Lebih dari 5 Tahun</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">Ekspektasi Gaji (Rp)</label>
+            <input type="text" id="gaji" placeholder="Contoh: 4.500.000"
+              class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-slate-900">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">Link Instagram / LinkedIn / Portofolio (Opsional)</label>
+          <input type="text" id="portofolio" placeholder="https://instagram.com/username atau link Google Drive"
+            class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-slate-900">
+        </div>
+
+        <!-- Upload CV -->
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">Upload CV / Resume <span class="text-red-500">*</span></label>
+          <div class="border-2 border-dashed border-slate-300 rounded-xl p-5 text-center hover:border-slate-500 transition cursor-pointer bg-slate-50"
+               onclick="document.getElementById('cvFile').click()">
+            <input type="file" id="cvFile" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/*" class="hidden" onchange="handleFileSelect(this)">
+            <p id="fileLabel" class="text-sm font-medium text-slate-700">Ketuk untuk memilih file CV (PDF / JPG / PNG)</p>
+            <p class="text-xs text-slate-400 mt-1">Ukuran maksimal 5 MB</p>
+          </div>
+        </div>
+
+        <!-- Alert Error -->
+        <div id="errorBox" class="hidden rounded-xl bg-red-50 border border-red-200 p-3.5 text-sm text-red-700"></div>
+
+        <!-- Submit Button -->
+        <button type="submit" id="submitBtn"
+          class="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3.5 px-6 rounded-xl transition flex items-center justify-center gap-2 shadow-sm cursor-pointer">
+          <span>Kirim Lamaran Sekarang</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Success Screen -->
+    <div id="successScreen" class="hidden bg-white rounded-b-2xl shadow-sm border border-slate-200 p-8 text-center">
+      <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
+        ✓
+      </div>
+      <h2 class="text-2xl font-bold text-slate-900">Lamaran Berhasil Dikirim!</h2>
+      <p class="text-slate-600 text-sm mt-2 max-w-md mx-auto">
+        Data dan CV Anda sudah masuk ke sistem kami. Konfirmasi pendaftaran juga telah dikirim ke email Anda.
+      </p>
+      <div class="mt-6 inline-block bg-slate-100 border border-slate-200 rounded-xl px-6 py-3">
+        <span class="text-xs uppercase tracking-wider text-slate-500 block">Nomor Registrasi Anda</span>
+        <span id="regIdDisplay" class="text-xl font-mono font-bold text-slate-900">REQ-2026-0001</span>
+      </div>
+      <div class="mt-6">
+        <button type="button" onclick="location.reload()" class="text-sm font-medium text-slate-600 hover:text-slate-900 underline">
+          Kirim lamaran lainnya
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // URL Web App Google Apps Script Anda
+    const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbz9CK5BeGsQR-7QvrPe7kfe7n2JXT48qCQZj1LKhggEJ7meldn0FWUDjo32KItu_bY2HQ/exec';
+    let jobsList = [];
+
+    document.addEventListener('DOMContentLoaded', async function() {
+      const select = document.getElementById('jobSelect');
+      try {
+        const response = await fetch(GAS_WEB_APP_URL + '?action=getJobs');
+        const res = await response.json();
+
+        if (res && res.success && res.jobs && res.jobs.length > 0) {
+          jobsList = res.jobs;
+          select.innerHTML = '<option value="">-- Pilih Posisi & Penempatan --</option>';
+          jobsList.forEach(function(job, idx) {
+            const opt = document.createElement('option');
+            opt.value = idx;
+            opt.textContent = job.posisi + ' — ' + job.penempatan + ' (' + job.tipe + ')';
+            select.appendChild(opt);
+          });
+        } else {
+          select.innerHTML = '<option value="">Belum ada lowongan aktif saat ini</option>';
+          document.getElementById('submitBtn').disabled = true;
+        }
+      } catch (err) {
+        select.innerHTML = '<option value="">Gagal memuat daftar lowongan</option>';
+        showError('Tidak dapat terhubung ke server lowongan. Silakan muat ulang halaman.');
+      }
+    });
+
+    function handleFileSelect(input) {
+      const label = document.getElementById('fileLabel');
+      if (input.files && input.files[0]) {
+        const file = input.files[0];
+        if (file.size > 5 * 1024 * 1024) {
+          showError('Ukuran file melebihi batas 5 MB. Silakan kompres file Anda terlebih dahulu.');
+          input.value = '';
+          label.textContent = 'Ketuk untuk memilih file CV (PDF / JPG / PNG)';
+          return;
+        }
+        hideError();
+        label.textContent = 'File terpilih: ' + file.name + ' (' + (file.size / 1024 / 1024).toFixed(2) + ' MB)';
+      }
+    }
+
+    function showError(msg) {
+      const box = document.getElementById('errorBox');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+    }
+
+    function hideError() {
+      document.getElementById('errorBox').classList.add('hidden');
+    }
+
+    document.getElementById('applyForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      hideError();
+
+      const jobIndex = document.getElementById('jobSelect').value;
+      if (jobIndex === '') {
+        showError('Silakan pilih posisi yang dilamar.');
+        return;
+      }
+
+      const fileInput = document.getElementById('cvFile');
+      if (!fileInput.files || !fileInput.files[0]) {
+        showError('Silakan unggah file CV Anda.');
+        return;
+      }
+
+      const file = fileInput.files[0];
+      const selectedJob = jobsList[jobIndex];
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<span>Mengunggah CV & Mengirim Data...</span>';
+
+      const reader = new FileReader();
+      reader.onload = async function(event) {
+        const base64Data = event.target.result.split(',')[1];
+        const payload = {
+          posisi: selectedJob.posisi,
+          penempatan: selectedJob.penempatan,
+          nama: document.getElementById('nama').value,
+          noWa: document.getElementById('noWa').value,
+          email: document.getElementById('email').value,
+          pendidikan: document.getElementById('pendidikan').value,
+          pengalaman: document.getElementById('pengalaman').value,
+          gaji: document.getElementById('gaji').value,
+          portofolio: document.getElementById('portofolio').value,
+          fileName: file.name,
+          mimeType: file.type || 'application/pdf',
+          fileBase64: base64Data
+        };
+
+        try {
+          // Menggunakan default text/plain agar bebas CORS preflight pada Google Apps Script
+          const response = await fetch(GAS_WEB_APP_URL, {
+            method: 'POST',
+            body: JSON.stringify(payload)
+          });
+          const res = await response.json();
+
+          if (res && res.success) {
+            document.getElementById('formContainer').classList.add('hidden');
+            document.getElementById('regIdDisplay').textContent = res.id;
+            document.getElementById('successScreen').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } else {
+            showError('Gagal mengirim lamaran: ' + (res && res.message ? res.message : 'Terjadi kesalahan.'));
+            btn.disabled = false;
+            btn.innerHTML = '<span>Kirim Lamaran Sekarang</span>';
+          }
+        } catch (err) {
+          showError('Gangguan jaringan saat mengirim data. Silakan coba lagi.');
+          btn.disabled = false;
+          btn.innerHTML = '<span>Kirim Lamaran Sekarang</span>';
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+  </script>
+</body>
+</html>
